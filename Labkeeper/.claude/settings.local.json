@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pip show:*)",
+      "Bash(pip install:*)",
+      "Bash(python -c \"print\\(''ok''\\)\")",
+      "Bash(python3 -c \"print\\(''ok''\\)\")",
+      "Bash(where.exe python:*)",
+      "Bash(where.exe node:*)",
+      "Bash(where.exe npm:*)",
+      "Read(//c/Users/ny/Desktop/**)",
+      "Bash(npm list:*)",
+      "Bash(npm install:*)",
+      "Bash(node gen_doc.mjs)",
+      "Bash(sc.exe query:*)",
+      "Bash(\"E:\\\\\\\\MySQL\\\\\\\\MySQL Server 8.0\\\\\\\\bin\\\\\\\\mysql.exe\" -u root -p159357yang -e \"SHOW DATABASES LIKE 'lab_keeper'\" 2>&1)",
+      "Bash(\"E:\\\\\\\\MySQL\\\\\\\\MySQL Server 8.0\\\\\\\\bin\\\\\\\\mysql.exe\" -u root -p159357yang -e \"USE lab_keeper; SHOW TABLES;\" 2>&1)",
+      "Bash(ls:*)",
+      "Bash(where.exe mvn:*)",
+      "Bash(where.exe mvnw:*)",
+      "Bash(mvn spring-boot:run)",
+      "Bash(\"E:\\\\\\\\MySQL\\\\\\\\MySQL Server 8.0\\\\\\\\bin\\\\\\\\mysql.exe\" -u root -p159357yang -e \"SELECT @@port; SELECT @@version; SHOW VARIABLES LIKE 'character_set_server';\" 2>&1)",
+      "Bash(./mvnw compile:*)",
+      "Bash(mvn compile:*)",
+      "Bash(mvn clean:*)",
+      "Bash(py --version)"
+    ]
+  }
+}

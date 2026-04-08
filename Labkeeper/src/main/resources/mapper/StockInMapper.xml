@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.lab.keeper.mapper.StockInMapper">
+
+    <resultMap id="VOResultMap" type="com.lab.keeper.vo.StockInVO">
+        <id column="id" property="id"/>
+        <result column="in_no" property="inNo"/>
+        <result column="consumable_id" property="consumableId"/>
+        <result column="consumable_name" property="consumableName"/>
+        <result column="consumable_code" property="consumableCode"/>
+        <result column="specification" property="specification"/>
+        <result column="unit" property="unit"/>
+        <result column="quantity" property="quantity"/>
+        <result column="price" property="price"/>
+        <result column="total_amount" property="totalAmount"/>
+        <result column="supplier" property="supplier"/>
+        <result column="in_date" property="inDate"/>
+        <result column="expire_date" property="expireDate"/>
+        <result column="batch_no" property="batchNo"/>
+        <result column="operator_id" property="operatorId"/>
+        <result column="operator_name" property="operatorName"/>
+        <result column="remark" property="remark"/>
+        <result column="create_time" property="createTime"/>
+    </resultMap>
+
+    <sql id="selectVO">
+        SELECT si.*,
+               c.name AS consumable_name,
+               c.code AS consumable_code,
+               c.specification,
+               c.unit,
+               u.real_name AS operator_name
+        FROM stock_in si
+        LEFT JOIN consumable c ON si.consumable_id = c.id
+        LEFT JOIN sys_user u ON si.operator_id = u.id
+    </sql>
+
+    <select id="selectById" resultMap="VOResultMap">
+        <include refid="selectVO"/>
+        WHERE si.id = #{id} AND si.deleted = 0
+    </select>
+
+    <select id="selectList" resultMap="VOResultMap">
+        <include refid="selectVO"/>
+        WHERE si.deleted = 0
+        <if test="consumableId != null">
+            AND si.consumable_id = #{consumableId}
+        </if>
+        <if test="startDate != null">
+            AND si.in_date &gt;= #{startDate}
+        </if>
+        <if test="endDate != null">
+            AND si.in_date &lt;= #{endDate}
+        </if>
+        <if test="supplier != null and supplier != ''">
+            AND si.supplier LIKE CONCAT('%', #{supplier}, '%')
+        </if>
+        ORDER BY si.create_time DESC
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO stock_in (in_no, consumable_id, quantity, price, total_amount, supplier,
+                              in_date, expire_date, batch_no, operator_id, remark)
+        VALUES (#{inNo}, #{consumableId}, #{quantity}, #{price}, #{totalAmount}, #{supplier},
+                #{inDate}, #{expireDate}, #{batchNo}, #{operatorId}, #{remark})
+    </insert>
+
+    <update id="deleteById">
+        UPDATE stock_in SET deleted = 1 WHERE id = #{id}
+    </update>
+
+</mapper>

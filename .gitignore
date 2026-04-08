@@ -1,0 +1,25 @@
+# 前端依赖和构建产物
+keepervue/node_modules/
+keepervue/dist/
+
+# 后端编译输出
+Labkeeper/target/
+
+# IDE
+.idea/
+.vscode/
+
+# 临时 Office 文件
+~$*.docx
+
+# 环境变量
+.env.local
+.env.*.local
+
+# Log files
+npm-debug.log*
+yarn-debug.log*
+
+# Editor
+*.suo
+*.sw?

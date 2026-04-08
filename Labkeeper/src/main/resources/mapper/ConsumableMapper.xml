@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.lab.keeper.mapper.ConsumableMapper">
+
+    <resultMap id="BaseResultMap" type="com.lab.keeper.entity.Consumable">
+        <id column="id" property="id"/>
+        <result column="code" property="code"/>
+        <result column="name" property="name"/>
+        <result column="category_id" property="categoryId"/>
+        <result column="specification" property="specification"/>
+        <result column="unit" property="unit"/>
+        <result column="brand" property="brand"/>
+        <result column="supplier" property="supplier"/>
+        <result column="min_stock" property="minStock"/>
+        <result column="current_stock" property="currentStock"/>
+        <result column="price" property="price"/>
+        <result column="storage_location" property="storageLocation"/>
+        <result column="remark" property="remark"/>
+    </resultMap>
+
+    <resultMap id="VOResultMap" type="com.lab.keeper.vo.ConsumableVO">
+        <id column="id" property="id"/>
+        <result column="code" property="code"/>
+        <result column="name" property="name"/>
+        <result column="category_id" property="categoryId"/>
+        <result column="category_name" property="categoryName"/>
+        <result column="specification" property="specification"/>
+        <result column="unit" property="unit"/>
+        <result column="brand" property="brand"/>
+        <result column="supplier" property="supplier"/>
+        <result column="min_stock" property="minStock"/>
+        <result column="current_stock" property="currentStock"/>
+        <result column="price" property="price"/>
+        <result column="storage_location" property="storageLocation"/>
+        <result column="remark" property="remark"/>
+    </resultMap>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT * FROM consumable WHERE id = #{id} AND deleted = 0
+    </select>
+
+    <select id="selectByCode" resultMap="BaseResultMap">
+        SELECT * FROM consumable WHERE code = #{code} AND deleted = 0
+    </select>
+
+    <select id="selectList" resultMap="VOResultMap">
+        SELECT c.*, cc.name AS category_name
+        FROM consumable c
+        LEFT JOIN consumable_category cc ON c.category_id = cc.id AND cc.deleted = 0
+        WHERE c.deleted = 0
+        <if test="name != null and name != ''">
+            AND c.name LIKE CONCAT('%', #{name}, '%')
+        </if>
+        <if test="code != null and code != ''">
+            AND c.code LIKE CONCAT('%', #{code}, '%')
+        </if>
+        <if test="categoryId != null">
+            AND c.category_id = #{categoryId}
+        </if>
+        <if test="stockWarning != null and stockWarning == true">
+            AND c.current_stock &lt;= c.min_stock
+        </if>
+        ORDER BY c.create_time DESC
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO consumable (code, name, category_id, specification, unit, brand, supplier,
+                                min_stock, current_stock, price, storage_location, remark)
+        VALUES (#{code}, #{name}, #{categoryId}, #{specification}, #{unit}, #{brand}, #{supplier},
+                #{minStock}, 0, #{price}, #{storageLocation}, #{remark})
+    </insert>
+
+    <update id="update">
+        UPDATE consumable
+        <set>
+            <if test="name != null">name = #{name},</if>
+            <if test="categoryId != null">category_id = #{categoryId},</if>
+            <if test="specification != null">specification = #{specification},</if>
+            <if test="unit != null">unit = #{unit},</if>
+            <if test="brand != null">brand = #{brand},</if>
+            <if test="supplier != null">supplier = #{supplier},</if>
+            <if test="minStock != null">min_stock = #{minStock},</if>
+            <if test="price != null">price = #{price},</if>
+            <if test="storageLocation != null">storage_location = #{storageLocation},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </set>
+        WHERE id = #{id} AND deleted = 0
+    </update>
+
+    <update id="deleteById">
+        UPDATE consumable SET deleted = 1 WHERE id = #{id}
+    </update>
+
+    <update id="updateStock">
+        UPDATE consumable SET current_stock = current_stock + #{quantity} WHERE id = #{id}
+    </update>
+
+    <select id="countByCategoryId" resultType="int">
+        SELECT COUNT(*) FROM consumable WHERE category_id = #{categoryId} AND deleted = 0
+    </select>
+
+</mapper>

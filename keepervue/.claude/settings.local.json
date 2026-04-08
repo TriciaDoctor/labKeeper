@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install:*)",
+      "Bash(ls /c/Users/ny/Desktop/Labkkeeper/keepervue/*.js /c/Users/ny/Desktop/Labkkeeper/keepervue/*.json)",
+      "Bash(npx vue-cli-service:*)",
+      "Bash(gh auth:*)"
+    ]
+  }
+}

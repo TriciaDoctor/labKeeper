@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.lab.keeper.mapper.StockOutMapper">
+
+    <resultMap id="VOResultMap" type="com.lab.keeper.vo.StockOutVO">
+        <id column="id" property="id"/>
+        <result column="out_no" property="outNo"/>
+        <result column="consumable_id" property="consumableId"/>
+        <result column="consumable_name" property="consumableName"/>
+        <result column="consumable_code" property="consumableCode"/>
+        <result column="specification" property="specification"/>
+        <result column="unit" property="unit"/>
+        <result column="quantity" property="quantity"/>
+        <result column="out_date" property="outDate"/>
+        <result column="use_purpose" property="usePurpose"/>
+        <result column="department" property="department"/>
+        <result column="receiver" property="receiver"/>
+        <result column="operator_id" property="operatorId"/>
+        <result column="operator_name" property="operatorName"/>
+        <result column="remark" property="remark"/>
+        <result column="create_time" property="createTime"/>
+    </resultMap>
+
+    <sql id="selectVO">
+        SELECT so.*,
+               c.name AS consumable_name,
+               c.code AS consumable_code,
+               c.specification,
+               c.unit,
+               u.real_name AS operator_name
+        FROM stock_out so
+        LEFT JOIN consumable c ON so.consumable_id = c.id
+        LEFT JOIN sys_user u ON so.operator_id = u.id
+    </sql>
+
+    <select id="selectById" resultMap="VOResultMap">
+        <include refid="selectVO"/>
+        WHERE so.id = #{id} AND so.deleted = 0
+    </select>
+
+    <select id="selectList" resultMap="VOResultMap">
+        <include refid="selectVO"/>
+        WHERE so.deleted = 0
+        <if test="consumableId != null">
+            AND so.consumable_id = #{consumableId}
+        </if>
+        <if test="startDate != null">
+            AND so.out_date &gt;= #{startDate}
+        </if>
+        <if test="endDate != null">
+            AND so.out_date &lt;= #{endDate}
+        </if>
+        <if test="department != null and department != ''">
+            AND so.department LIKE CONCAT('%', #{department}, '%')
+        </if>
+        <if test="receiver != null and receiver != ''">
+            AND so.receiver LIKE CONCAT('%', #{receiver}, '%')
+        </if>
+        ORDER BY so.create_time DESC
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO stock_out (out_no, consumable_id, quantity, out_date, use_purpose,
+                               department, receiver, operator_id, remark)
+        VALUES (#{outNo}, #{consumableId}, #{quantity}, #{outDate}, #{usePurpose},
+                #{department}, #{receiver}, #{operatorId}, #{remark})
+    </insert>
+
+    <update id="deleteById">
+        UPDATE stock_out SET deleted = 1 WHERE id = #{id}
+    </update>
+
+</mapper>
