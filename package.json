@@ -1,0 +1,10 @@
+{
+  "name": "labkeeper",
+  "private": true,
+  "scripts": {
+    "start": "concurrently \"cd Labkeeper && mvn spring-boot:run\" \"cd keepervue && npm run serve\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0"
+  }
+}

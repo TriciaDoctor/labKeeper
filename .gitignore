@@ -1,4 +1,5 @@
-# 前端依赖和构建产物
+# 依赖和构建产物
+node_modules/
 keepervue/node_modules/
 keepervue/dist/
 
